@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - BUILD_ENV=production
+    environment:
+      - VITE_API_URL=https://api.blockchain-forum.com
+      - VITE_PINATA_JWT=${VITE_PINATA_JWT}
+      - VITE_CONTRACT_ADDRESS=${VITE_CONTRACT_ADDRESS}
+      - VITE_NETWORK_ID=1  # Mainnet
+    restart: always
+    # Additional prod settings
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
